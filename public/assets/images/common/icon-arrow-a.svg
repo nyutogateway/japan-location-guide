@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="70" height="20" viewBox="0 0 70 20">
+  <defs>
+    <style>
+      .cls-1 {
+        clip-path: url(#clip-common_icon-arrow-a.svg);
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke: #000;
+        stroke-miterlimit: 10;
+      }
+    </style>
+    <clipPath id="clip-common_icon-arrow-a.svg">
+      <rect width="70" height="20"/>
+    </clipPath>
+  </defs>
+  <g id="common_icon-arrow-a.svg" data-name="common/icon-arrow-a.svg" class="cls-1">
+    <path id="p1.png" class="cls-2" d="M331.152,2514.029h58.573l-10.051-9.475" transform="translate(-327 -2503)"/>
+  </g>
+</svg>

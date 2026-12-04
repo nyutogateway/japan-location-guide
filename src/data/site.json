@@ -1,0 +1,43 @@
+{
+  "name": "JAPAN LOCATION GUIDE",
+  "url": "https://japan-location-guide.com",
+  "description": "全国のロケーション撮影施設を検索・比較。スタジオ・ホール・庭園・アウトドアフィールドなど、エリア・施設タイプ・条件から理想の撮影場所を見つけよう。",
+  "ogImage": "/uploads/2026/02/hero-p1.jpg",
+
+  "menu": [
+    { "label": "TOP", "url": "/" },
+    { "label": "サイトについて", "url": "/about/" },
+    { "label": "カテゴリー", "url": "/category/" },
+    { "label": "お知らせ", "url": "/news/" },
+    { "label": "お問い合わせ", "url": "/contact/" },
+    { "label": "プライバシーポリシー", "url": "/privacy-policy/" }
+  ],
+
+  "sideButtons": [
+    { "label": "お問い合わせ", "url": "/contact/" },
+    { "label": "サイトについて", "url": "/about/" }
+  ],
+
+  "sideBanners": [
+    { "image": "/uploads/2026/02/p1.png", "url": "https://www.yahoo.co.jp/", "targetBlank": true },
+    { "image": "/uploads/2026/02/p2.png", "url": "https://www.yahoo.co.jp/", "targetBlank": true },
+    { "image": "/uploads/2026/02/p3.png", "url": "https://www.yahoo.co.jp/", "targetBlank": false },
+    { "image": "/uploads/2026/02/p4.png", "url": "https://www.yahoo.co.jp/", "targetBlank": false }
+  ],
+
+  "top": {
+    "heroSlides": [
+      "/uploads/2026/02/p1.jpg",
+      "/uploads/2026/02/background-047.jpg",
+      "/uploads/2026/02/p3.jpg"
+    ],
+    "topPick": ["国立科学博物館-ueno", "江戸東京たてもの園-koganei", "東京都美術館-ueno", "東京都現代美術館-kiyosumi"],
+    "guideImage": "/uploads/2026/02/hero-p1.jpg",
+    "guideText": "JAPAN LOCATION GUIDEは、映画・ドラマ・CM・MV・スチール撮影に使えるロケーションを全国から探せる検索サイトです。国立・都立の美術館や庭園、撮影スタジオ、ホールまで、撮影の受け入れ条件やお問い合わせ先を施設ごとにまとめています。エリア・施設タイプ・条件から、作品にぴったりの場所を見つけてください。"
+  },
+
+  "contactForm": {
+    "endpoint": "",
+    "types": ["サイトについて", "予約方法について", "その他"]
+  }
+}

@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsList from '../../components/NewsList.astro';
+import { news } from '../../lib/data';
+---
+<Base title="お知らせ" description="JAPAN LOCATION GUIDE からのお知らせ・新着施設情報。" pageTitle="NEWS">
+  <h1 class="u-visually-hidden">お知らせ一覧</h1>
+  <div class="p-index-news">
+    <div class="_box">
+      <NewsList items={news} />
+    </div>
+  </div>
+</Base>

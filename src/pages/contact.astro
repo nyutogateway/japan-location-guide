@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/data';
+
+// 静的サイトなので送信はフォームサービス（Formspree 等）へ POST する。
+// src/data/site.json の contactForm.endpoint に送信先URLを設定すると有効になる。
+const { endpoint, types } = site.contactForm;
+---
+<Base title="お問い合わせ" description="JAPAN LOCATION GUIDE へのお問い合わせ・施設掲載のご相談はこちらから。" pageTitle="CONTACT">
+  <div class="c-section-heading">
+    <h1 class="c-detail-title">お問い合わせ</h1>
+  </div>
+  <div class="p-contact-form">
+    <h2>お問い合わせフォーム</h2>
+    <p class="_lead">サイトに関するお問い合わせはこちらからご連絡ください。<br>内容を確認のうえ、担当者よりご連絡いたします。</p>
+
+    {!endpoint && (
+      <p class="c-notice">※ 現在フォームの送信先が未設定です（src/data/site.json の contactForm.endpoint を設定してください）。</p>
+    )}
+
+    <form class="_form js-contact-form" action={endpoint || undefined} method="post" data-endpoint={endpoint}>
+      <div class="_row">
+        <label class="_label" for="f-name"><span>お名前</span><span class="_badge is-req">必須</span></label>
+        <div class="_field"><input id="f-name" class="_input" type="text" name="name" required maxlength="400" placeholder="例）山田 太郎" autocomplete="name"></div>
+      </div>
+      <div class="_row">
+        <label class="_label" for="f-kana"><span>フリガナ</span><span class="_badge is-req">必須</span></label>
+        <div class="_field"><input id="f-kana" class="_input" type="text" name="kana" required maxlength="400" placeholder="例）ヤマダ タロウ"></div>
+      </div>
+      <div class="_row">
+        <label class="_label" for="f-company"><span>貴社名</span><span class="_badge is-opt">任意</span></label>
+        <div class="_field"><input id="f-company" class="_input" type="text" name="company" maxlength="400" placeholder="法人でのお問い合わせの場合はご入力ください" autocomplete="organization"></div>
+      </div>
+      <div class="_row">
+        <label class="_label" for="f-email"><span>メールアドレス</span><span class="_badge is-req">必須</span></label>
+        <div class="_field"><input id="f-email" class="_input" type="email" name="email" required maxlength="400" placeholder="example@mail.com" autocomplete="email"></div>
+      </div>
+      <div class="_row">
+        <label class="_label" for="f-tel"><span>電話番号</span><span class="_badge is-opt">任意</span></label>
+        <div class="_field"><input id="f-tel" class="_input" type="tel" name="tel" maxlength="400" placeholder="ハイフンなしでご記入ください" autocomplete="tel"></div>
+      </div>
+      <div class="_row">
+        <div class="_label" id="f-type-label"><span>お問い合わせ区分</span><span class="_badge is-req">必須</span></div>
+        <div class="_field">
+          <div class="_checks js-require-one" role="group" aria-labelledby="f-type-label">
+            {types.map((t) => (
+              <label class="_check"><input type="checkbox" name="type" value={t}><span>{t}</span></label>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div class="_row is-textarea">
+        <label class="_label" for="f-message"><span>お問い合わせ内容</span><span class="_badge is-req">必須</span></label>
+        <div class="_field"><textarea id="f-message" class="_textarea" name="message" rows="10" required maxlength="2000" placeholder="内容をご自由にご記入ください。"></textarea></div>
+      </div>
+      <div class="_consent">
+        <label><input type="checkbox" name="consent" value="1" class="_check" required><span><a href="/privacy-policy/" target="_blank">個人情報保護方針</a>に同意する</span></label>
+      </div>
+      <!-- スパム対策（人間には見えない欄） -->
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="u-visually-hidden" aria-hidden="true">
+      <div class="_submit-wrap">
+        <button type="submit" class="_submit" disabled={!endpoint}>内容を送信する</button>
+      </div>
+      <p class="c-form-result js-form-result" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>('.js-contact-form');
+    const result = document.querySelector<HTMLElement>('.js-form-result');
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const group = form.querySelector('.js-require-one');
+      const firstBox = group?.querySelector<HTMLInputElement>('input');
+      if (group && firstBox && !group.querySelector('input:checked')) {
+        firstBox.setCustomValidity('お問い合わせ区分を1つ以上選択してください');
+        firstBox.reportValidity();
+        group.addEventListener('change', () => firstBox.setCustomValidity(''), { once: true });
+        return;
+      }
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint || !result) return;
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      btn.disabled = true;
+      result.textContent = '送信中です…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        result.textContent = 'お問い合わせを受け付けました。担当者よりご連絡いたします。';
+      } catch {
+        result.textContent = '送信に失敗しました。時間をおいて再度お試しください。';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</Base>

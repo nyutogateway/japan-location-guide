@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="100" viewBox="0 0 40 100">
+  <defs>
+    <style>
+      .cls-1 {
+        clip-path: url(#clip-common_icon-pagetop.svg);
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: 2px;
+      }
+    </style>
+    <clipPath id="clip-common_icon-pagetop.svg">
+      <rect width="40" height="100"/>
+    </clipPath>
+  </defs>
+  <g id="common_icon-pagetop.svg" data-name="common/icon-pagetop.svg" class="cls-1">
+    <g id="Group_521" data-name="Group 521" transform="translate(-1214.546 -3041.633)">
+      <g id="Group_500" data-name="Group 500">
+        <g id="Group_499" data-name="Group 499">
+          <path id="Path_4023" data-name="Path 4023" d="M1242.1,3090.378v-3.52h-11.32v-1.971h11.32v-3.5h1.683v8.992Z"/>
+          <path id="Path_4024" data-name="Path 4024" d="M1237.405,3102.855c-4.522,0-6.816-2.43-6.816-5.592,0-3.315,2.685-5.44,6.612-5.44,4.1,0,6.782,2.279,6.782,5.61C1243.983,3100.884,1241.145,3102.855,1237.405,3102.855Zm-.153-8.958c-2.635,0-5.049,1.19-5.049,3.434,0,2.277,2.363,3.45,5.134,3.45,2.482,0,5.031-1.088,5.031-3.416C1242.368,3094.968,1239.8,3093.9,1237.252,3093.9Z"/>
+          <path id="Path_4025" data-name="Path 4025" d="M1243.626,3105.9a18.294,18.294,0,0,1,.255,3.162,5.284,5.284,0,0,1-1.037,3.586,3.613,3.613,0,0,1-2.8,1.173c-3.162,0-4.25-2.515-4.25-4.861a5.524,5.524,0,0,1,.085-1.106h-5.1V3105.9Zm-6.17,1.954a4.073,4.073,0,0,0-.1,1.106c0,1.8.935,2.89,2.6,2.89,1.58,0,2.379-1.088,2.379-2.669a6.9,6.9,0,0,0-.119-1.327Z"/>
+        </g>
+      </g>
+      <path id="Path_4103" data-name="Path 4103" class="cls-2" d="M1224.546,3130.989v-79.355l9.475,10.051"/>
+    </g>
+  </g>
+</svg>

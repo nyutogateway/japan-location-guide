@@ -1,0 +1,214 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArrivalCard from '../../components/ArrivalCard.astro';
+import {
+  type Location,
+  site,
+  locations,
+  locationUrl,
+  childAreas,
+  areaName,
+  typeName,
+  conditionName,
+  summary,
+  truncate,
+} from '../../lib/data';
+
+export function getStaticPaths() {
+  return locations.map((l) => ({ params: { slug: l.slug }, props: { location: l } }));
+}
+
+const { location: l } = Astro.props as { location: Location };
+const c = l.contact;
+
+const info: { label: string; value: string }[] = [];
+if (l.businessHours) info.push({ label: '営業時間', value: l.businessHours });
+if (l.parkingCount !== undefined) info.push({ label: '駐車場', value: l.parkingCount > 0 ? `${l.parkingCount} 台` : 'なし' });
+if (l.shootingHours) info.push({ label: '撮影可能時間', value: l.shootingHours });
+if (l.areaSize !== undefined) info.push({ label: '面積', value: `${l.areaSize.toLocaleString('ja-JP')} 坪` });
+if (l.closedDay) info.push({ label: '定休日', value: l.closedDay });
+
+const mapUrl = l.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.address)}` : '';
+const tel = c.phone ? c.phone.replace(/[^\d+]/g, '') : '';
+const nl2br = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+
+// 近い施設：同じ子エリア > 同じタイプ の順でスコアリング
+const myAreas = childAreas(l);
+const related = locations
+  .filter((x) => x.slug !== l.slug)
+  .map((x) => ({
+    x,
+    score:
+      childAreas(x).filter((a) => myAreas.includes(a)).length * 3 +
+      x.areas.filter((a) => l.areas.includes(a)).length +
+      x.types.filter((t) => l.types.includes(t)).length * 2,
+  }))
+  .filter((r) => r.score > 0)
+  .sort((a, b) => b.score - a.score || b.x.date.localeCompare(a.x.date))
+  .slice(0, 3)
+  .map((r) => r.x);
+
+const tags = [
+  ...myAreas.map((s) => ({ label: areaName(s), href: `/location/?area=${s}` })),
+  ...l.types.map((s) => ({ label: typeName(s), href: `/location/?type=${s}` })),
+  ...l.conditions.map((s) => ({ label: conditionName(s), href: `/location/?cond=${s}` })),
+];
+
+const description = truncate(
+  [l.title, summary(l), l.address, l.other.replace(/\n/g, ' ')].filter(Boolean).join('｜'),
+  120,
+);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Place',
+    name: l.title,
+    url: new URL(locationUrl(l), site.url).href,
+    ...(l.address ? { address: { '@type': 'PostalAddress', streetAddress: l.address, addressCountry: 'JP' } } : {}),
+    ...(c.phone ? { telephone: c.phone } : {}),
+    ...(l.photos.length ? { image: l.photos.map((p) => new URL(p, site.url).href) } : {}),
+    ...(l.other ? { description: l.other } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'TOP', item: site.url + '/' },
+      { '@type': 'ListItem', position: 2, name: '施設一覧', item: site.url + '/location/' },
+      { '@type': 'ListItem', position: 3, name: l.title },
+    ],
+  },
+];
+---
+<Base title={l.title} description={description} image={l.photos[0]} pageTitle="DETAIL" jsonLd={jsonLd} ogType="article">
+  <nav class="c-breadcrumb" aria-label="パンくずリスト">
+    <a href="/">TOP</a><span>/</span><a href="/location/">施設一覧</a><span>/</span><span aria-current="page">{l.title}</span>
+  </nav>
+
+  <div class="c-section-heading p-detail-head">
+    <h1 class="c-detail-title">
+      {l.no && <span class="_no">No.{l.no}</span>}
+      {l.title}
+    </h1>
+  </div>
+
+  {tags.length > 0 && (
+    <ul class="c-tags p-detail-tags">
+      {tags.map((t) => <li><a href={t.href} class="c-tag">{t.label}</a></li>)}
+    </ul>
+  )}
+
+  {l.photos.length > 0 && (
+    <div class="p-detail-gallery">
+      <div class="p-detail-photos">
+        <div class="_main js-detail-photos-target">
+          <img src={l.photos[0]} alt={`${l.title} 写真1`} fetchpriority="high">
+        </div>
+        {l.photos.length > 1 && (
+          <div class="_list">
+            <ul class="p-detail-photos-items">
+              {l.photos.map((p, i) => (
+                <li>
+                  <button type="button" class:list={['p-detail-photos-item', 'js-detail-photos-items', { 'is-active': i === 0 }]} aria-label={`写真${i + 1}を表示`}>
+                    <img src={p} alt={`${l.title} 写真${i + 1}`} loading="lazy" decoding="async">
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </div>
+  )}
+
+  <div class="u-mt60">
+    <div class="c-section-heading">
+      <h2>施設詳細</h2>
+    </div>
+  </div>
+
+  <div class="u-mt30">
+    <ul class="c-info-list-items">
+      {l.address && (
+        <li>
+          <div class="c-info-list-item">
+            <div class="_label">住所</div>
+            <div class="_value">
+              {l.address}
+              <a href={mapUrl} target="_blank" rel="noopener" class="c-map-link">地図を見る</a>
+            </div>
+          </div>
+        </li>
+      )}
+      {info.map((row) => (
+        <li>
+          <div class="c-info-list-item">
+            <div class="_label">{row.label}</div>
+            <div class="_value">{row.value}</div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {l.other && (
+    <div class="u-mt20 p-detail-other">
+      <p class="_label">その他</p>
+      <p class="_text" set:html={nl2br(l.other)} />
+    </div>
+  )}
+
+  {(c.person || c.phone || c.email || c.company || c.other) && (
+    <div class="u-mt60">
+      <div class="p-detail-contact">
+        <h2>この施設のお問い合わせ先</h2>
+        <div class="_cols">
+          <div class="_col">
+            <ul class="p-detail-contact-items">
+              {c.person && (
+                <li><div class="p-detail-contact-item"><div class="_label">担当者</div><div class="_value">{c.person}</div></div></li>
+              )}
+              {c.phone && (
+                <li><div class="p-detail-contact-item"><div class="_label">電話番号</div><div class="_value"><a href={`tel:${tel}`}>{c.phone}</a></div></div></li>
+              )}
+              {c.email && (
+                <li><div class="p-detail-contact-item"><div class="_label">メール</div><div class="_value"><a href={`mailto:${c.email}`}>{c.email}</a></div></div></li>
+              )}
+            </ul>
+          </div>
+          {(c.company || c.companyUrl) && (
+            <div class="_col">
+              <ul class="p-detail-contact-items">
+                {c.company && (
+                  <li><div class="p-detail-contact-item"><div class="_label">管理会社名</div><div class="_value">{c.company}</div></div></li>
+                )}
+                {c.companyUrl && (
+                  <li><div class="p-detail-contact-item"><div class="_label">管理会社HP</div><div class="_value"><a href={c.companyUrl} target="_blank" rel="noopener">{c.companyUrl}</a></div></div></li>
+                )}
+              </ul>
+            </div>
+          )}
+        </div>
+        {c.other && (
+          <div class="_other u-mt20">
+            <ul class="p-detail-contact-items">
+              <li><div class="p-detail-contact-item"><div class="_label">その他</div><div class="_value" set:html={nl2br(c.other)} /></div></li>
+            </ul>
+          </div>
+        )}
+      </div>
+    </div>
+  )}
+
+  {related.length > 0 && (
+    <section class="u-mt60">
+      <div class="c-section-heading">
+        <h2>近くの・似ている施設</h2>
+      </div>
+      <div class="c-arrival-cards u-mt30">
+        {related.map((r) => <ArrivalCard location={r} />)}
+      </div>
+    </section>
+  )}
+</Base>

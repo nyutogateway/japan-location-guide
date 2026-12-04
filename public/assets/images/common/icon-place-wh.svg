@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40" viewBox="0 0 40 40">
+  <defs>
+    <style>
+      .cls-1 {
+        clip-path: url(#clip-common_icon-place-wh.svg);
+      }
+
+      .cls-2 {
+        fill: #fff;
+      }
+    </style>
+    <clipPath id="clip-common_icon-place-wh.svg">
+      <rect width="40" height="40"/>
+    </clipPath>
+  </defs>
+  <g id="common_icon-place-wh.svg" data-name="common/icon-place-wh.svg" class="cls-1">
+    <g id="Group_517" data-name="Group 517" transform="translate(-187.931 -813.347)">
+      <path id="Path_3867" data-name="Path 3867" class="cls-2" d="M213.142,829.261l-1.631-.683c-.373.538-.77,1.09-1.164,1.624l2.187.916v14.614l-8.4-3.518V832.3c-.361-.47-.78-1.018-1.217-1.606v11.516l-8.036,3.365V830.965l6.325-2.65c-.408-.6-.775-1.163-1.068-1.664l-7.2,3.018v18.838l10.592-4.437,9.618,4.029,10.593-4.437V824.825Zm8.646,13.106-8.036,3.365V831.118l8.036-3.366Z"/>
+      <path id="Path_3868" data-name="Path 3868" class="cls-2" d="M206.448,832.817a77.647,77.647,0,0,0,5.156-7.174,5.6,5.6,0,0,0-1.092-6.612,5.751,5.751,0,0,0-8.13,0,5.606,5.606,0,0,0-1.091,6.612A77.6,77.6,0,0,0,206.448,832.817Zm0-13.213a3.492,3.492,0,1,1-3.492,3.493A3.493,3.493,0,0,1,206.448,819.6Z"/>
+    </g>
+  </g>
+</svg>

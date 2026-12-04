@@ -1,0 +1,19 @@
+---
+import { type Location, locationUrl, firstPhoto, summary } from '../lib/data';
+
+interface Props {
+  location: Location;
+  eager?: boolean;
+}
+const { location: l, eager = false } = Astro.props;
+const photo = firstPhoto(l);
+---
+<a href={locationUrl(l)} class="c-arrival-card">
+  <div class="_image">
+    {photo && <img src={photo} alt={l.title} loading={eager ? 'eager' : 'lazy'} decoding="async">}
+  </div>
+  <div class="_texts">
+    <p class="_name">{l.title}</p>
+    <p class="_doc">{summary(l)}</p>
+  </div>
+</a>

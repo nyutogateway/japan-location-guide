@@ -1,0 +1,29 @@
+---
+import { site, locations } from '../lib/data';
+import ArrivalCard from './ArrivalCard.astro';
+
+const latest = locations[0];
+---
+<aside class="l-main-right">
+  <div class="l-main-right-block">
+    <h3>
+      <img src="/assets/images/common/side-title-arrival.png" alt="NEW ARRIVAL">
+    </h3>
+    {latest && <ArrivalCard location={latest} />}
+    <hr>
+  </div>
+  {site.sideButtons.length > 0 && (
+    <div class="l-main-right-block">
+      {site.sideButtons.map((btn) => <a href={btn.url} class="c-btn-side">{btn.label}</a>)}
+    </div>
+  )}
+  {site.sideBanners.length > 0 && (
+    <div class="c-side-banners">
+      {site.sideBanners.map((b) => (
+        <a href={b.url || '#'} class="c-hover" {...(b.targetBlank ? { target: '_blank', rel: 'noopener' } : {})}>
+          <img src={b.image} alt="" loading="lazy" decoding="async">
+        </a>
+      ))}
+    </div>
+  )}
+</aside>

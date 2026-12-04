@@ -1,0 +1,164 @@
+---
+import { site } from '../lib/data';
+import Sidebar from '../components/Sidebar.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  pageTitle?: string; // 黒帯の英字ページタイトル（DETAIL / NEWS など）
+  withSidebar?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  bodyClass?: string;
+  ogType?: 'website' | 'article';
+}
+
+const {
+  title,
+  description = site.description,
+  image = site.ogImage,
+  pageTitle,
+  withSidebar = true,
+  jsonLd,
+  bodyClass = '',
+  ogType = 'website',
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} – 全国のロケーション撮影施設を検索・比較`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL(image, site.url).href;
+const half = Math.ceil(site.menu.length / 2);
+const footerCols = [site.menu.slice(0, half), site.menu.slice(half)].filter((c) => c.length);
+const ext = (url: string) => /^https?:\/\//.test(url);
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="format-detection" content="telephone=no">
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{import.meta.env.PUBLIC_NOINDEX && <meta name="robots" content="noindex, nofollow">}
+<meta property="og:site_name" content={site.name}>
+<meta property="og:type" content={ogType}>
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/uploads/2026/11/cropped-apple-touch-icon-32x32.png" sizes="32x32">
+<link rel="icon" href="/uploads/2026/11/cropped-apple-touch-icon-192x192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/uploads/2026/11/cropped-apple-touch-icon-180x180.png">
+<link rel="sitemap" href="/sitemap-index.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="/assets/css/style.css?20260121" rel="stylesheet" />
+<link href="/assets/css/extra.css?v=12" rel="stylesheet" />
+<link href="/assets/css/motion.css?v=4" rel="stylesheet" />
+<!-- 動きを有効化（「視差効果を減らす」設定の人には付けない）。描画前に付けてチラつきを防ぐ -->
+<script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion');</script>
+<script src="/assets/js/libs.js?20260121" defer></script>
+<script src="/assets/js/script.js?v=2" defer></script>
+<script src="/assets/js/motion.js?v=2" defer></script>
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+</head>
+<body class={bodyClass}>
+<div class="l-wrapper">
+
+<header class="js-gmenu-active">
+  <div class="l-header-wrap">
+    <div class="l-header">
+      <div class="_header-site">
+        <div class="_logo">
+          <a href="/" class="c-head-logo">
+            <img src="/assets/images/common/logo.svg" alt="JAPAN LOCATION GUIDE">
+          </a>
+        </div>
+      </div>
+      <div class="_header-right">
+        <div class="_search">
+          <div class="c-head-search">
+            <form action="/location/" method="get" role="search">
+              <button type="submit" aria-label="検索"></button>
+              <input type="search" name="s" placeholder="キーワードを入力" aria-label="キーワード">
+            </form>
+          </div>
+        </div>
+        <button type="button" class="c-modal-menu-btn js-gmenu-trigger" aria-label="メニュー" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="l-modal-menu js-gmenu-modal" aria-label="グローバルメニュー">
+  <div class="_modal-inner">
+    <div class="_search">
+      <div class="c-head-search">
+        <form action="/location/" method="get" role="search">
+          <button type="submit" aria-label="検索"></button>
+          <input type="search" name="s" placeholder="キーワードを入力" aria-label="キーワード">
+        </form>
+      </div>
+    </div>
+    <ul class="c-sitelinks">
+      {site.menu.map((item) => (
+        <li><a href={item.url} class="u-en _link" {...(ext(item.url) ? { target: '_blank', rel: 'noopener' } : {})}>{item.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<slot name="hero" />
+
+{pageTitle && (
+  <div class="c-page-title">
+    <p class="u-en c-page-title-text">{pageTitle}</p>
+  </div>
+)}
+
+<main class="l-main">
+  <div class="l-inner">
+    <div class="l-main-column">
+      <div class="l-main-left">
+        <slot />
+      </div>
+      {withSidebar && <Sidebar />}
+    </div>
+  </div>
+</main>
+
+<footer class="l-footer">
+  <div class="_pagetop">
+    <button type="button" class="c-pagetop js-pagetop" aria-label="ページの先頭へ"></button>
+  </div>
+  <div class="_inner">
+    <a href="/" class="c-footer-logo">
+      <img src="/assets/images/common/footer-logo.svg" alt="JAPAN LOCATION GUIDE">
+    </a>
+    <div class="_links">
+      {footerCols.map((col) => (
+        <ul class="c-footer-links">
+          {col.map((item) => (
+            <li><a href={item.url} class="_link">{item.label}</a></li>
+          ))}
+        </ul>
+      ))}
+    </div>
+    <div class="_links2"></div>
+    <div class="_copy">
+      <p class="c-footer-copy u-en">© JAPAN LOCATION GUIDE</p>
+    </div>
+  </div>
+</footer>
+
+</div>
+<slot name="scripts" />
+</body>
+</html>

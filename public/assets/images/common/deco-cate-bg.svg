@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="74" height="33" viewBox="0 0 74 33">
+  <defs>
+    <style>
+      .cls-1 {
+        clip-path: url(#clip-common_deco-cate-bg.svg);
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke: #000;
+        stroke-miterlimit: 10;
+      }
+    </style>
+    <clipPath id="clip-common_deco-cate-bg.svg">
+      <rect width="74" height="33"/>
+    </clipPath>
+  </defs>
+  <g id="common_deco-cate-bg.svg" data-name="common/deco-cate-bg.svg" class="cls-1">
+    <path id="Path_4167" data-name="Path 4167" class="cls-2" d="M1682.629,437.446h72.038l-6.172,15.931,6.172,15.8h-72.038l6.1-15.938Z" transform="translate(-1681.979 -437)"/>
+  </g>
+</svg>

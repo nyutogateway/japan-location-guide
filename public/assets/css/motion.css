@@ -1,0 +1,232 @@
+/* ==========================================================================
+   モーション（アニメーション）
+   - 出現アニメーションは <html class="js-motion"> のときだけ有効
+     （JS無効時・「視差効果を減らす」設定時は最初から全部表示される）
+   - スクロール出現の対象は motion.js の TARGETS で指定し、.is-inview で表示
+   ========================================================================== */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --reveal-dur: 0.9s;
+  --stagger: 80ms;
+}
+
+/* --------------------------------------------------------------------------
+   ページ遷移：ページ間をクロスフェード（対応ブラウザのみ。非対応なら通常遷移）
+   -------------------------------------------------------------------------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 0.25s ease both vt-fade-out; }
+::view-transition-new(root) { animation: 0.45s var(--ease-out) both vt-fade-in; }
+.l-header { view-transition-name: site-header; } /* ヘッダーは固定したまま */
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* --------------------------------------------------------------------------
+   スクロール出現
+   -------------------------------------------------------------------------- */
+.js-motion [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity var(--reveal-dur) var(--ease-out),
+    transform var(--reveal-dur) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+.js-motion [data-reveal="up"] { transform: translateY(40px); }
+.js-motion [data-reveal="left"] { transform: translateX(-48px); }
+.js-motion [data-reveal="right"] { transform: translateX(48px); }
+.js-motion [data-reveal="zoom"] { transform: scale(0.94); }
+.js-motion [data-reveal="fade"] { transform: none; }
+/* 画像を幕が開くように見せる */
+/* clip-path は監視対象そのものに付けると交差判定されないので、子要素に付ける */
+.js-motion [data-reveal="curtain"] { opacity: 1; }
+.js-motion [data-reveal="curtain"] > * {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s var(--ease-in-out) 0.1s;
+}
+.js-motion [data-reveal="curtain"].is-inview > * { clip-path: inset(0 0 0 0); }
+
+.js-motion [data-reveal].is-inview {
+  opacity: 1;
+  transform: none;
+}
+
+/* 見出しの下線が左から伸びる（c-section-heading の h1/h2 の border を置き換え） */
+.js-motion .c-section-heading[data-reveal] :is(h1, h2) {
+  border-bottom-color: transparent;
+  background: linear-gradient(#999, #999) left bottom / 0% min(2px, 2 / var(--w) * 100vw) no-repeat;
+  transition: background-size 1s var(--ease-in-out) 0.25s;
+}
+.js-motion .c-section-heading[data-reveal].is-inview :is(h1, h2) {
+  background-size: 100% min(2px, 2 / var(--w) * 100vw);
+}
+
+/* 検索の絞り込みで表示が切り替わったカード */
+@keyframes motion-pop {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.is-refresh {
+  animation: motion-pop 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+/* --------------------------------------------------------------------------
+   トップ：ヒーローのオープニング
+   -------------------------------------------------------------------------- */
+@keyframes hero-curtain { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes hero-in-left { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scroll-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+.js-motion .p-index-hero ._slider { animation: hero-curtain 1.4s var(--ease-in-out) 0.1s both; }
+.js-motion .p-index-hero ._title { animation: hero-in-left 1.1s var(--ease-out) 0.8s both; }
+.js-motion .p-index-hero ._pager { animation: fade-in 0.8s ease 1.5s both; }
+.js-motion .p-index-hero ._scroll { animation: fade-in 0.8s ease 1.7s both; }
+.js-motion .p-index-hero ._scroll img { animation: scroll-bob 2.2s ease-in-out 2.5s infinite; }
+
+/* --------------------------------------------------------------------------
+   下層ページの黒帯タイトル：帯が右から伸び、英字が下からせり上がる
+   -------------------------------------------------------------------------- */
+@keyframes bar-grow { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(-50% 0 -50% 0); } }
+@keyframes title-rise {
+  from { opacity: 0; transform: translateY(60%); clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); }
+}
+.js-motion .c-page-title { animation: bar-grow 0.9s var(--ease-in-out) both; }
+.js-motion .c-page-title .c-page-title-text { animation: title-rise 0.9s var(--ease-out) 0.5s both; }
+
+/* --------------------------------------------------------------------------
+   ホバー
+   -------------------------------------------------------------------------- */
+/* カード画像のズーム */
+.c-arrival-card ._image,
+.c-result-card ._card-image,
+.p-index-pick-item,
+.p-index-guide ._col-image { overflow: hidden; }
+.c-arrival-card ._image img,
+.c-result-card ._card-image img,
+.p-index-pick-item > img {
+  transition: transform 0.8s var(--ease-out), filter 0.8s var(--ease-out);
+}
+.c-arrival-card:hover ._image img,
+.c-result-card:hover ._card-image img,
+.p-index-pick-item:hover > img {
+  transform: scale(1.07);
+}
+.c-arrival-card ._name,
+.c-result-card ._name {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size 0.4s var(--ease-out);
+}
+.c-arrival-card:hover ._name,
+.c-result-card:hover ._name { background-size: 100% 1px; }
+
+
+/* TOP PICK のテキストが下からスライドイン（元は単純なフェード） */
+.p-index-pick-item ._texts { transform: translateY(12px); transition: opacity 0.35s, visibility 0.35s, transform 0.5s var(--ease-out); }
+.p-index-pick-item:hover ._texts { transform: none; }
+
+/* 「もっと見る」系：黒が左から塗られ、矢印が右へ伸びる */
+.c-btn-more {
+  background: linear-gradient(#000, #000) left / 0% 100% no-repeat;
+  transition: background-size 0.45s var(--ease-out), color 0.3s, opacity 0.2s;
+}
+.c-btn-more:hover { background-size: 100% 100%; color: #fff; opacity: 1; }
+.c-btn-more::after { transition: transform 0.45s var(--ease-out); }
+.c-btn-more:hover::after { transform: translateX(10px); }
+
+/* 場所/施設/条件で探す */
+.c-filter-btn {
+  background: linear-gradient(#f0f0f0, #f0f0f0) left / 0% 100% no-repeat;
+  transition: background-size 0.45s var(--ease-out);
+}
+.c-filter-btn:hover { background-size: 100% 100%; }
+.c-filter-btn::before { transition: transform 0.4s var(--ease-out); }
+.c-filter-btn:hover::before { transform: translateY(-4px) rotate(-6deg); }
+
+/* 黒ボタン：少し浮く */
+.c-btn-side,
+.c-btn-search {
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s, opacity 0.2s;
+}
+.c-btn-side:hover,
+.c-btn-search:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* サイドバナー */
+.c-side-banners a { display: block; overflow: hidden; }
+.c-side-banners img { transition: transform 0.6s var(--ease-out); }
+.c-side-banners a:hover img { transform: scale(1.04); }
+
+/* ニュースの行：矢印側へスライド */
+.c-news-item ._doc a { display: inline-block; transition: transform 0.35s var(--ease-out); }
+.c-news-item:hover ._doc a { transform: translateX(6px); }
+
+/* タグ */
+.c-tag { transition: background 0.2s, color 0.2s, transform 0.25s var(--ease-out); }
+.c-tag:hover { transform: translateY(-2px); }
+
+/* 検索タブ */
+.c-filter-tabs-tab { transition: background 0.3s, padding 0.3s var(--ease-out); }
+
+/* 検索条件パネルの開閉 */
+.c-search-panel-summary::after { transition: transform 0.3s var(--ease-out); }
+.c-search-panel[open] .c-search-panel-summary::after { transform: translateY(-50%) rotate(180deg); }
+.c-search-panel[open] > div { animation: motion-pop 0.45s var(--ease-out); }
+
+/* --------------------------------------------------------------------------
+   施設詳細：写真の切り替え
+   -------------------------------------------------------------------------- */
+@keyframes photo-swap { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+.p-detail-photos ._main { overflow: hidden; }
+.p-detail-photos ._main img.is-swap { animation: photo-swap 0.6s var(--ease-out); }
+.p-detail-photos-item { transition: opacity 0.25s, transform 0.3s var(--ease-out); }
+.p-detail-photos-item:not(.is-active) { opacity: 0.55; }
+.p-detail-photos-item:hover { opacity: 1; transform: translateY(-3px); }
+
+/* --------------------------------------------------------------------------
+   グローバルメニュー：リンクが順番に出てくる
+   -------------------------------------------------------------------------- */
+.c-sitelinks li {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.4s, transform 0.5s var(--ease-out);
+}
+body.js-gmenu-active .c-sitelinks li { opacity: 1; transform: none; }
+body.js-gmenu-active .c-sitelinks li:nth-child(1) { transition-delay: 0.08s; }
+body.js-gmenu-active .c-sitelinks li:nth-child(2) { transition-delay: 0.14s; }
+body.js-gmenu-active .c-sitelinks li:nth-child(3) { transition-delay: 0.20s; }
+body.js-gmenu-active .c-sitelinks li:nth-child(4) { transition-delay: 0.26s; }
+body.js-gmenu-active .c-sitelinks li:nth-child(5) { transition-delay: 0.32s; }
+body.js-gmenu-active .c-sitelinks li:nth-child(6) { transition-delay: 0.38s; }
+body.js-gmenu-active .c-sitelinks li:nth-child(n+7) { transition-delay: 0.44s; }
+.l-modal-menu { transition-duration: 0.35s; }
+
+/* ヘッダー：スクロールしたら薄い影 */
+.l-header { transition: box-shadow 0.3s; }
+body.is-scrolled .l-header { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); }
+
+/* ページトップボタン */
+.c-pagetop { transition: transform 0.35s var(--ease-out); }
+.c-pagetop:hover { transform: translateY(-6px); }
+
+/* --------------------------------------------------------------------------
+   「視差効果を減らす」設定の人には動きを出さない
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .c-sitelinks li { opacity: 1; transform: none; }
+}

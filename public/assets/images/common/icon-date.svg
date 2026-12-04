@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="20" height="20" viewBox="0 0 20 20">
+  <defs>
+    <style>
+      .cls-1 {
+        clip-path: url(#clip-common_icon-date.svg);
+      }
+
+      .cls-2 {
+        fill: #999;
+      }
+    </style>
+    <clipPath id="clip-common_icon-date.svg">
+      <rect width="20" height="20"/>
+    </clipPath>
+  </defs>
+  <g id="common_icon-date.svg" data-name="common/icon-date.svg" class="cls-1">
+    <g id="Group_523" data-name="Group 523" transform="translate(-7497.207 -597)">
+      <g id="Group_14" data-name="Group 14">
+        <path id="Path_52" data-name="Path 52" class="cls-2" d="M7504,604.973l2.017,1.556a1.268,1.268,0,0,0,2.526-.156c0-.027-.007-.052-.008-.079l2.955-3.5a.492.492,0,1,0-.728-.648l-2.9,3.1a1.226,1.226,0,0,0-1.207.02l-1.9-1.322a.641.641,0,0,0-.751,1.024Z"/>
+        <path id="Path_53" data-name="Path 53" class="cls-2" d="M7507.269,597.135a.733.733,0,0,0,0,1.466,7.778,7.778,0,1,1-6.519,3.545l.68.508a.27.27,0,0,0,.426-.16l.458-2.166a.731.731,0,0,0,.1-.46l.207-.978a.27.27,0,0,0-.393-.294l-3.24,1.752a.27.27,0,0,0-.033.454l.62.463a9.238,9.238,0,1,0,7.7-4.13Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

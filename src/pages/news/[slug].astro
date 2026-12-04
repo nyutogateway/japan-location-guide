@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { type News, news, newsUrl, site, formatDateJa, stripHtml, truncate } from '../../lib/data';
+
+export function getStaticPaths() {
+  return news.map((n, i) => ({
+    params: { slug: n.slug },
+    props: { item: n, newer: news[i - 1] ?? null, older: news[i + 1] ?? null },
+  }));
+}
+const { item: n, newer, older } = Astro.props as { item: News; newer: News | null; older: News | null };
+const firstImg = n.content.match(/<img[^>]+src="([^"]+)"/)?.[1];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: n.title,
+  datePublished: n.date,
+  url: new URL(newsUrl(n), site.url).href,
+  ...(firstImg ? { image: new URL(firstImg, site.url).href } : {}),
+  publisher: { '@type': 'Organization', name: site.name },
+};
+// 本文中の画像を遅延読み込みに
+const content = n.content.replace(/<img(?![^>]*loading=)/g, '<img loading="lazy"');
+---
+<Base title={n.title} description={truncate(stripHtml(n.content)) || n.title} image={firstImg} pageTitle="NEWS" jsonLd={jsonLd} ogType="article">
+  <article>
+    <div class="c-section-heading">
+      <h1 class="c-detail-title">{n.title}</h1>
+    </div>
+    <p class="entry-date u-mt20"><time datetime={n.date.slice(0, 10)}>{formatDateJa(n.date)}</time></p>
+    <div class="entry-content u-mt30" set:html={content} />
+  </article>
+  <nav class="c-post-nav u-mt60" aria-label="前後のお知らせ">
+    {older ? <a href={newsUrl(older)} class="_prev">← {older.title}</a> : <span />}
+    {newer ? <a href={newsUrl(newer)} class="_next">{newer.title} →</a> : <span />}
+  </nav>
+  <div class="u-mt40" style="text-align:center">
+    <a href="/news/" class="c-btn-more">お知らせ一覧</a>
+  </div>
+</Base>

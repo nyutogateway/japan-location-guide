@@ -1,0 +1,23 @@
+---
+import { type News, newsUrl, formatDate } from '../lib/data';
+
+interface Props {
+  items: News[];
+}
+const { items } = Astro.props;
+---
+<ul class="c-news-items">
+  {items.length === 0 && <li><p>お知らせはまだありません。</p></li>}
+  {items.map((n) => (
+    <li>
+      <div class="c-news-item">
+        <div class="_date">
+          <p><time datetime={n.date.slice(0, 10)}>{formatDate(n.date)}</time></p>
+        </div>
+        <div class="_doc">
+          <a href={newsUrl(n)} class="c-link-arrow">{n.title}</a>
+        </div>
+      </div>
+    </li>
+  ))}
+</ul>

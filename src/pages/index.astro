@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import ArrivalCard from '../components/ArrivalCard.astro';
+import NewsList from '../components/NewsList.astro';
+import { site, locations, news, locationUrl, firstPhoto, summary } from '../lib/data';
+
+const { top } = site;
+const pickClasses = ['_photo-a', '_photo-b', '_photo-c', '_photo-d'];
+let picks = top.topPick
+  .map((slug) => locations.find((l) => l.slug === slug))
+  .filter((l): l is (typeof locations)[number] => Boolean(l));
+if (picks.length === 0) picks = locations.slice(0, 4);
+const slides = top.heroSlides.length ? top.heroSlides : ['/assets/images/index/mv/p1.jpg'];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  url: site.url,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${site.url}/location/?s={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+---
+<Base jsonLd={jsonLd} bodyClass="home">
+  <div class="p-index-hero" slot="hero">
+    <div class="_slider c-slider-full js-index-slider">
+      <div class="_images c-slider-images">
+        <div class="_images-items">
+          {slides.map((src, i) => (
+            <div class="_images-item js-slider-item">
+              <div><img src={src} alt="" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'}></div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="_pager c-slider-btns">
+        <div class="_state u-en">
+          <span class="js-pager-no">0</span>/<span class="js-pager-sum">0</span>
+        </div>
+        <div class="_pager-items">
+          {slides.map(() => <div class="_pager-item js-pager-item"></div>)}
+        </div>
+      </div>
+    </div>
+    <div class="_title">
+      <h1><img src="/assets/images/index/mv/title.svg" alt="JAPAN LOCATION GUIDE"></h1>
+    </div>
+    <div class="_scroll">
+      <img src="/assets/images/index/mv/scroll.png" alt="">
+    </div>
+  </div>
+
+  <div class="c-filter-buttons">
+    <a href="/category/?tab=place" class="c-filter-btn is-place">場所で探す</a>
+    <a href="/category/?tab=build" class="c-filter-btn is-build">施設で探す</a>
+    <a href="/category/?tab=cond" class="c-filter-btn is-cond">条件で探す</a>
+  </div>
+
+  {picks.length > 0 && (
+    <section class="p-index-pick u-mt60">
+      <div class="_title">
+        <h2 class="u-en">TOP PICK</h2>
+      </div>
+      <div class="_photos">
+        {picks.slice(0, 4).map((l, i) => (
+          <a href={locationUrl(l)} class={`${pickClasses[i]} p-index-pick-item`}>
+            {firstPhoto(l) && <img src={firstPhoto(l)} alt="" loading="lazy" decoding="async">}
+            <div class="_texts">
+              <h3>{l.title}</h3>
+              <p>{summary(l)}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {(top.guideImage || top.guideText) && (
+    <section class="p-index-guide u-mt60">
+      <div class="_cols u-mt20">
+        {top.guideImage && (
+          <div class="_col-image">
+            <img src={top.guideImage} alt="" loading="lazy" decoding="async">
+          </div>
+        )}
+        <div class="_col-texts">
+          <div class="p-index-section-heading">
+            <h2 class="u-en">JAPAN LOCATION GUIDE</h2>
+          </div>
+          {top.guideText && <p set:html={top.guideText.replace(/\n/g, '<br>')} />}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="p-index-new-arrival u-mt60">
+    <div class="p-index-section-heading">
+      <h2 class="u-en">NEW ARRIVAL</h2>
+    </div>
+    <div class="c-arrival-cards">
+      {locations.slice(0, 6).map((l) => <ArrivalCard location={l} />)}
+    </div>
+    <div class="_btns">
+      <a href="/category/" class="c-btn-more">カテゴリーで見る</a>
+      <a href="/location/" class="c-btn-more">すべての施設を見る</a>
+    </div>
+  </section>
+
+  {news.length > 0 && (
+    <section class="p-index-news u-mt60">
+      <div class="_box">
+        <div class="p-index-section-heading is-dark">
+          <h2 class="u-en">NEWS</h2>
+        </div>
+        <NewsList items={news.slice(0, 3)} />
+      </div>
+      <div class="_btns">
+        <a href="/news/" class="c-btn-more">お知らせ一覧</a>
+      </div>
+    </section>
+  )}
+</Base>

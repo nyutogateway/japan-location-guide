@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import SearchForm from '../../components/SearchForm.astro';
+import {
+  locations,
+  locationUrl,
+  firstPhoto,
+  summary,
+  areaName,
+  typeName,
+  conditionName,
+  childAreas,
+  taxonomies,
+} from '../../lib/data';
+
+// 検索用テキスト：施設名・住所・その他・管理会社・エリア名・タイプ名・条件名
+const haystack = (l: (typeof locations)[number]) =>
+  [
+    l.title,
+    l.no,
+    l.address,
+    l.other,
+    l.contact.company,
+    l.contact.person,
+    ...l.areas.map(areaName),
+    ...l.types.map(typeName),
+    ...l.conditions.map(conditionName),
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .normalize('NFKC')
+    .toLowerCase();
+
+// JSで使うラベル辞書（絞り込みチップ表示用）
+const labels = {
+  area: Object.fromEntries(taxonomies.area.flatMap((g) => g.children).map((t) => [t.slug, t.name])),
+  type: Object.fromEntries(taxonomies.type.map((t) => [t.slug, t.name])),
+  cond: Object.fromEntries(taxonomies.condition.map((t) => [t.slug, t.name])),
+};
+---
+<Base title="施設を探す" description="全国のロケーション撮影施設を、キーワード・エリア・施設タイプ・条件で絞り込み検索。" pageTitle="SEARCH LIST">
+  <div class="c-section-heading">
+    <h1 class="c-detail-title">検索結果一覧</h1>
+  </div>
+
+  <details class="c-search-panel u-mt30 js-search-panel">
+    <summary class="c-search-panel-summary">検索条件を変更する</summary>
+    <div class="u-mt20">
+      <SearchForm withKeyword />
+    </div>
+  </details>
+
+  <div class="c-search-status u-mt30" aria-live="polite">
+    <p class="_count"><strong class="js-result-count">{locations.length}</strong> 件の施設</p>
+    <ul class="c-tags js-active-filters"></ul>
+  </div>
+
+  <div class="u-mt30">
+    <ul class="c-result-cards js-result-list">
+      {locations.map((l) => (
+        <li
+          class="js-result-item"
+          data-area={l.areas.join(' ')}
+          data-type={l.types.join(' ')}
+          data-cond={l.conditions.join(' ')}
+          data-text={haystack(l)}
+        >
+          <a href={locationUrl(l)} class="c-result-card">
+            <div class="_card-image">
+              {firstPhoto(l) && <img src={firstPhoto(l)} alt={l.title} loading="lazy" decoding="async">}
+            </div>
+            <div class="_card-texts">
+              <p class="_no">{l.no ? `No.${l.no}` : ''}{childAreas(l).length ? ` ｜ ${childAreas(l).map(areaName).join('・')}` : ''}</p>
+              <p class="_name">{l.title}</p>
+              <p class="_doc">{l.address || summary(l)}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="c-result-empty js-result-empty" hidden>
+      条件に合うロケーション施設が見つかりませんでした。<br>条件を減らすか、<a href="/location/">すべての施設</a>をご覧ください。
+    </p>
+  </div>
+
+  <nav class="c-pager u-mt40 js-pager" aria-label="ページ送り" hidden></nav>
+
+  <script type="application/json" id="search-labels" set:html={JSON.stringify(labels)} />
+  <script>
+    import { initSearch } from '../../scripts/search';
+    initSearch();
+  </script>
+</Base>

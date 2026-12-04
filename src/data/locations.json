@@ -1,0 +1,535 @@
+[
+  {
+    "id": 177,
+    "slug": "京都国立博物館-kyoto",
+    "no": "8015",
+    "title": "京都国立博物館 KYOTO",
+    "excerpt": "",
+    "date": "2026-12-01T21:00:00",
+    "modified": "2026-12-01T21:18:27",
+    "areas": [
+      "kinki",
+      "kyoto"
+    ],
+    "types": [
+      "other"
+    ],
+    "conditions": [
+      "indoor",
+      "outdoor",
+      "parking"
+    ],
+    "photos": [
+      "/uploads/2026/12/kyohaku-01_01.jpg",
+      "/uploads/2026/12/kyohaku-01_02.jpg",
+      "/uploads/2026/12/kyohaku-01_03.jpg",
+      "/uploads/2026/12/kyohaku-02_02.jpg",
+      "/uploads/2026/12/kyohaku-07_01.jpg"
+    ],
+    "businessHours": "9:30〜17:00（入館は16:30まで）／金曜は20:00まで",
+    "address": "京都府京都市東山区茶屋町527",
+    "closedDay": "月曜日（祝日・休日の場合は翌火曜日）、年末年始",
+    "other": "明治古都館（重要文化財）の玄関ホール・中央ホール、平成知新館のグランドロビー・講堂、茶室「堪庵」、明治古都館前広場や東西の庭などで撮影できる（展示室は不可）。仮予約は利用日の6か月前から、撮影申請書は利用日の20日前までに提出。駐車場は主催者のみ利用可（台数限定・事前連絡が必要）。\n\n写真：京都国立博物館 公式サイトより",
+    "contact": {
+      "person": "事業推進係",
+      "phone": "075-531-7504",
+      "email": "jigyoriyo_kyohaku@nich.go.jp",
+      "company": "京都国立博物館 総務課 事業推進係",
+      "companyUrl": "https://www.kyohaku.go.jp/jp/application/film/",
+      "other": "受付時間：平日10:00〜12:00、13:00〜17:00"
+    }
+  },
+  {
+    "id": 131,
+    "slug": "shibuya-office",
+    "no": "8010",
+    "title": "SHIBUYA OFFICE",
+    "excerpt": "",
+    "date": "2026-12-01T20:59:00",
+    "modified": "2026-12-01T21:18:27",
+    "areas": [
+      "tokyo",
+      "shibuya"
+    ],
+    "types": [
+      "studio"
+    ],
+    "conditions": [
+      "indoor"
+    ],
+    "photos": [
+      "/uploads/2026/12/shibuya-office-1.jpg",
+      "/uploads/2026/12/shibuya-office-2.jpg",
+      "/uploads/2026/12/shibuya-office-3.jpg"
+    ],
+    "address": "東京都渋谷区",
+    "other": "※営業時間・面積・撮影可能時間などは確認中\n\n写真はイメージです（Unsplash：Hemant Kanojiya、Spl Interiors、Deliberate Directions）",
+    "contact": {}
+  },
+  {
+    "id": 176,
+    "slug": "旧岩崎邸庭園-yushima",
+    "no": "8014",
+    "title": "旧岩崎邸庭園 YUSHIMA",
+    "excerpt": "",
+    "date": "2026-12-01T20:58:00",
+    "modified": "2026-12-01T21:18:27",
+    "areas": [
+      "tokyo",
+      "taito"
+    ],
+    "types": [
+      "japanese-garden"
+    ],
+    "conditions": [
+      "indoor",
+      "outdoor"
+    ],
+    "photos": [
+      "/uploads/2026/12/kyu-iwasaki-1.webp",
+      "/uploads/2026/12/kyu-iwasaki-2.webp"
+    ],
+    "businessHours": "9:00〜17:00（最終入園16:30）",
+    "parkingCount": 0,
+    "address": "東京都台東区池之端1-3-45",
+    "areaSize": 6265,
+    "closedDay": "12月29日〜1月1日",
+    "other": "明治29年（1896年）に三菱第3代社長・岩崎久彌の本邸として建てられた。ジョサイア・コンドル設計の木造洋館・撞球室と和館大広間が国の重要文化財。芝庭をもつ和洋併置式の庭園。面積20,709.25㎡。駐車場は車椅子・障がいのある方専用の1台のみ。\n\nロケ撮影には、事前にサービスセンター（公園管理所）への占用許可申請が必要。\n\n写真：東京都公園協会 公式サイトより",
+    "contact": {
+      "person": "サービスセンター",
+      "phone": "03-3823-8340",
+      "company": "旧岩崎邸庭園サービスセンター（東京都公園協会）",
+      "companyUrl": "https://www.tokyo-park.or.jp/park/kyu-iwasaki-tei/"
+    }
+  },
+  {
+    "id": 130,
+    "slug": "music-bird-kojimachi",
+    "no": "8009",
+    "title": "MUSIC BIRD KOJIMACHI",
+    "excerpt": "",
+    "date": "2026-12-01T20:57:00",
+    "modified": "2026-12-01T21:18:28",
+    "areas": [
+      "tokyo",
+      "chiyoda"
+    ],
+    "types": [
+      "studio"
+    ],
+    "conditions": [
+      "indoor"
+    ],
+    "photos": [
+      "/uploads/2026/12/musicbird-1.jpg",
+      "/uploads/2026/12/musicbird-2.jpg",
+      "/uploads/2026/12/musicbird-3.jpg",
+      "/uploads/2026/12/musicbird-4.jpg"
+    ],
+    "address": "東京都千代田区麹町1-7",
+    "other": "TOKYO FMグループの音楽専門衛星デジタルラジオ局。※営業時間・面積・撮影可能時間などは確認中\n\n写真：株式会社ミュージックバード 公式サイトより",
+    "contact": {
+      "company": "株式会社ミュージックバード",
+      "companyUrl": "https://musicbird.jp/cfm/biz/company/about/"
+    }
+  },
+  {
+    "id": 173,
+    "slug": "六義園-komagome",
+    "no": "8011",
+    "title": "六義園 KOMAGOME",
+    "excerpt": "",
+    "date": "2026-12-01T20:56:00",
+    "modified": "2026-12-01T21:18:28",
+    "areas": [
+      "tokyo",
+      "bunkyo"
+    ],
+    "types": [
+      "japanese-garden"
+    ],
+    "conditions": [
+      "outdoor"
+    ],
+    "photos": [
+      "/uploads/2026/12/rikugien-1.jpg",
+      "/uploads/2026/12/rikugien-2.jpg",
+      "/uploads/2026/12/rikugien-3.jpg",
+      "/uploads/2026/12/rikugien-4.jpg"
+    ],
+    "businessHours": "9:00〜17:00（最終入園16:30）",
+    "parkingCount": 0,
+    "address": "東京都文京区本駒込6-16-3",
+    "areaSize": 26562,
+    "closedDay": "12月29日〜1月1日",
+    "other": "国の特別名勝に指定された回遊式築山泉水庭園。柳沢吉保が元禄8年（1695年）から約7年かけて築いた、江戸を代表する大名庭園。開園面積87,809.41㎡。\n\nロケ撮影には、事前にサービスセンター（公園管理所）への占用許可申請が必要。\n\n写真：東京都公園協会 公式サイトより",
+    "contact": {
+      "person": "サービスセンター",
+      "phone": "03-3941-2222",
+      "company": "六義園サービスセンター（東京都公園協会）",
+      "companyUrl": "https://www.tokyo-park.or.jp/park/rikugien/"
+    }
+  },
+  {
+    "id": 122,
+    "slug": "国立新美術館-roppongi",
+    "no": "8001",
+    "title": "国立新美術館 ROPPONGI",
+    "excerpt": "",
+    "date": "2026-12-01T20:55:00",
+    "modified": "2026-12-01T21:18:28",
+    "areas": [
+      "tokyo",
+      "minato"
+    ],
+    "types": [
+      "hall"
+    ],
+    "conditions": [
+      "night-shooting",
+      "indoor",
+      "outdoor"
+    ],
+    "photos": [
+      "/uploads/2026/11/nact-2.jpg",
+      "/uploads/2026/11/nact-1.jpg",
+      "/uploads/2026/11/nact-3.jpg"
+    ],
+    "businessHours": "10:00〜18:00",
+    "parkingCount": 0,
+    "shootingHours": "10:00〜20:00（休館日のみ）",
+    "address": "東京都港区六本木7-22-2",
+    "areaSize": 817,
+    "closedDay": "火曜日（原則）",
+    "other": "エントランスホール・2階/3階ホワイエ・建物外観・野外テラス・正面玄関広場で撮影可能。撮影は休館日のみ受け入れ。\n\n写真：Guilhem Vellut（CC BY 2.0）、Daderot（CC0）／Wikimedia Commons",
+    "contact": {
+      "person": "施設貸出・撮影担当",
+      "company": "国立新美術館",
+      "companyUrl": "https://www.nact.jp/kaikei/location/index.html",
+      "other": "公式サイトの「施設貸出・撮影に関する問合せフォーム」から問い合わせ"
+    }
+  },
+  {
+    "id": 124,
+    "slug": "東京都美術館-ueno",
+    "no": "8003",
+    "title": "東京都美術館 UENO",
+    "excerpt": "",
+    "date": "2026-11-27T16:53:28",
+    "modified": "2026-11-27T16:53:28",
+    "areas": [
+      "tokyo",
+      "taito"
+    ],
+    "types": [
+      "other"
+    ],
+    "conditions": [
+      "indoor",
+      "outdoor"
+    ],
+    "photos": [
+      "/uploads/2026/11/tobikan-1.jpg",
+      "/uploads/2026/11/tobikan-3.jpg",
+      "/uploads/2026/11/tobikan-2.jpg"
+    ],
+    "businessHours": "9:30〜17:30",
+    "shootingHours": "9:00〜17:00（搬入・搬出を含む）",
+    "address": "東京都台東区上野公園8-36",
+    "other": "エントランスロビー・ロビー・エントランス前広場・正門広場など、館が認めた場所で撮影可能。",
+    "contact": {
+      "person": "管理係 ロケ撮影利用担当",
+      "phone": "03-3823-6921",
+      "company": "東京都美術館",
+      "companyUrl": "https://www.tobikan.jp/press/location.html",
+      "other": "受付：平日9:30〜17:30／FAX：03-3823-6920"
+    }
+  },
+  {
+    "id": 123,
+    "slug": "国立科学博物館-ueno",
+    "no": "8002",
+    "title": "国立科学博物館 UENO",
+    "excerpt": "",
+    "date": "2026-11-27T16:53:28",
+    "modified": "2026-11-27T16:53:28",
+    "areas": [
+      "tokyo",
+      "taito"
+    ],
+    "types": [
+      "other"
+    ],
+    "conditions": [
+      "indoor",
+      "outdoor"
+    ],
+    "photos": [
+      "/uploads/2026/11/kahaku-2.jpg",
+      "/uploads/2026/11/kahaku-1.jpg",
+      "/uploads/2026/11/kahaku-3.jpg"
+    ],
+    "businessHours": "9:00〜17:00",
+    "parkingCount": 0,
+    "shootingHours": "9:00〜17:00（休館日）",
+    "address": "東京都台東区上野公園7-20",
+    "closedDay": "月曜日",
+    "other": "日本館（国の重要文化財）・地球館の展示室、回廊・中央階段、講堂などを撮影に利用可能。貸出は企業・団体のみ。駐車場はないため近隣の有料駐車場を利用。",
+    "contact": {
+      "person": "施設貸出担当",
+      "company": "国立科学博物館 科学系博物館イノベーションセンター",
+      "companyUrl": "https://www.kahaku.go.jp/kahaku/kashidashi/shisetsu.html"
+    }
+  },
+  {
+    "id": 129,
+    "slug": "江戸東京たてもの園-koganei",
+    "no": "8008",
+    "title": "江戸東京たてもの園 KOGANEI",
+    "excerpt": "",
+    "date": "2026-11-27T16:53:27",
+    "modified": "2026-11-27T16:53:27",
+    "areas": [
+      "tokyo",
+      "other-tokyo"
+    ],
+    "types": [
+      "other"
+    ],
+    "conditions": [
+      "indoor",
+      "outdoor"
+    ],
+    "photos": [
+      "/uploads/2026/11/tatemono-3.jpg",
+      "/uploads/2026/11/tatemono-2.jpg",
+      "/uploads/2026/11/tatemono-1.jpg"
+    ],
+    "businessHours": "9:30〜17:30（10月〜3月は16:30まで）",
+    "address": "東京都小金井市桜町3-7-1（都立小金井公園内）",
+    "closedDay": "月曜日（祝日・振替休日の場合は翌日）、年末年始",
+    "other": "文化的価値の高い歴史的建造物30棟を移築・復元した野外博物館。車は小金井公園の有料駐車場を利用。",
+    "contact": {
+      "phone": "042-388-3300",
+      "company": "江戸東京たてもの園",
+      "companyUrl": "https://www.tatemonoen.jp/"
+    }
+  },
+  {
+    "id": 128,
+    "slug": "代々木公園-yoyogi",
+    "no": "8007",
+    "title": "代々木公園 YOYOGI",
+    "excerpt": "",
+    "date": "2026-11-27T16:53:27",
+    "modified": "2026-11-27T16:53:27",
+    "areas": [
+      "tokyo",
+      "shibuya"
+    ],
+    "types": [
+      "garden"
+    ],
+    "conditions": [
+      "outdoor",
+      "parking"
+    ],
+    "photos": [
+      "/uploads/2026/11/yoyogi-1.jpg",
+      "/uploads/2026/11/yoyogi-2.jpg"
+    ],
+    "businessHours": "常時開放",
+    "parkingCount": 65,
+    "address": "東京都渋谷区代々木神園町2-1",
+    "areaSize": 163350,
+    "closedDay": "無休（サービスセンターは12月29日〜1月3日休み）",
+    "other": "広さ約54万㎡。森林公園のA地区と、陸上競技場・野外ステージなどを備えたB地区に分かれる。",
+    "contact": {
+      "person": "サービスセンター",
+      "phone": "03-3469-6081",
+      "company": "代々木公園サービスセンター（東京都公園協会）",
+      "other": "受付：8:30〜17:30"
+    }
+  },
+  {
+    "id": 127,
+    "slug": "旧古河庭園-kita",
+    "no": "8006",
+    "title": "旧古河庭園 KITA",
+    "excerpt": "",
+    "date": "2026-11-27T16:53:27",
+    "modified": "2026-11-27T16:53:27",
+    "areas": [
+      "tokyo",
+      "kita"
+    ],
+    "types": [
+      "japanese-garden"
+    ],
+    "conditions": [
+      "outdoor"
+    ],
+    "photos": [
+      "/uploads/2026/11/furukawa-1.jpg",
+      "/uploads/2026/11/furukawa-2.jpg",
+      "/uploads/2026/11/furukawa-3.jpg"
+    ],
+    "businessHours": "9:00〜17:00（最終入園16:30）",
+    "parkingCount": 0,
+    "address": "東京都北区西ヶ原1-27-39",
+    "areaSize": 9311,
+    "closedDay": "12月29日〜1月1日",
+    "other": "国指定名勝。ジョサイア・コンドル設計の洋館と洋風庭園、小川治兵衛作庭の日本庭園がある大正初期の庭園。開園面積30,780.86㎡。",
+    "contact": {
+      "person": "サービスセンター",
+      "phone": "03-3910-0394",
+      "company": "旧古河庭園サービスセンター（東京都公園協会）",
+      "companyUrl": "https://www.tokyo-park.or.jp/park/kyu-furukawa/"
+    }
+  },
+  {
+    "id": 126,
+    "slug": "浜離宮恩賜庭園-shiodome",
+    "no": "8005",
+    "title": "浜離宮恩賜庭園 SHIODOME",
+    "excerpt": "",
+    "date": "2026-11-27T16:53:27",
+    "modified": "2026-11-27T16:53:27",
+    "areas": [
+      "tokyo",
+      "chuo"
+    ],
+    "types": [
+      "japanese-garden"
+    ],
+    "conditions": [
+      "outdoor"
+    ],
+    "photos": [
+      "/uploads/2026/11/hama-3.jpg",
+      "/uploads/2026/11/hama-2.jpg",
+      "/uploads/2026/11/hama-1.jpg"
+    ],
+    "businessHours": "9:00〜17:00（最終入園16:30）",
+    "parkingCount": 0,
+    "address": "東京都中央区浜離宮庭園1-1",
+    "areaSize": 75690,
+    "closedDay": "12月29日〜1月1日",
+    "other": "国の特別名勝・特別史跡に指定された江戸時代の大名庭園。開園面積250,215.72㎡。\n\n写真：Guilhem Vellut（CC BY 2.0）／Wikimedia Commons",
+    "contact": {
+      "person": "サービスセンター",
+      "phone": "03-3541-0200",
+      "company": "浜離宮恩賜庭園サービスセンター（東京都公園協会）",
+      "companyUrl": "https://www.tokyo-park.or.jp/park/hama-rikyu/"
+    }
+  },
+  {
+    "id": 125,
+    "slug": "東京都現代美術館-kiyosumi",
+    "no": "8004",
+    "title": "東京都現代美術館 KIYOSUMI",
+    "excerpt": "",
+    "date": "2026-11-27T16:53:27",
+    "modified": "2026-11-27T16:53:27",
+    "areas": [
+      "tokyo",
+      "koto"
+    ],
+    "types": [
+      "other"
+    ],
+    "conditions": [
+      "outdoor",
+      "parking"
+    ],
+    "photos": [
+      "/uploads/2026/11/mot-2.jpg",
+      "/uploads/2026/11/mot-1.jpg"
+    ],
+    "businessHours": "10:00〜18:00",
+    "parkingCount": 2,
+    "shootingHours": "9:00〜17:00（準備・撤収を含む）",
+    "address": "東京都江東区三好4-1-1",
+    "closedDay": "月曜日（祝日の場合は翌日）",
+    "other": "美術館広場・中庭・水と石のプロムナード（屋外のみ）で撮影可能。展示室・図書室・レストラン・ショップなど館内は撮影不可。駐車場は2台まで無料（事前申請が必要）。控室なし。\n\n写真：Souka Kinmei（CC BY 4.0）／Wikimedia Commons",
+    "contact": {
+      "person": "管理課管理係",
+      "phone": "03-5245-1133",
+      "company": "東京都現代美術館",
+      "companyUrl": "https://mot-art-museum.jp/guide/rental",
+      "other": "受付：月〜金 10:00〜18:00"
+    }
+  },
+  {
+    "id": 175,
+    "slug": "清澄庭園-kiyosumi",
+    "no": "8013",
+    "title": "清澄庭園 KIYOSUMI",
+    "excerpt": "",
+    "date": "2026-11-27T16:52:00",
+    "modified": "2026-12-01T21:18:28",
+    "areas": [
+      "tokyo",
+      "koto"
+    ],
+    "types": [
+      "japanese-garden"
+    ],
+    "conditions": [
+      "outdoor"
+    ],
+    "photos": [
+      "/uploads/2026/12/kiyosumi-1.jpg",
+      "/uploads/2026/12/kiyosumi-2.jpg",
+      "/uploads/2026/12/kiyosumi-3.webp"
+    ],
+    "businessHours": "9:00〜17:00（最終入園16:30）",
+    "parkingCount": 0,
+    "address": "東京都江東区清澄3-3-9",
+    "areaSize": 11324,
+    "closedDay": "12月29日〜1月1日",
+    "other": "東京都指定名勝。泉水・築山・枯山水を主体とした回遊式林泉庭園で、江戸の大名庭園の手法を受け継ぎ明治期に完成した。庭園面積37,434.32㎡。\n\nロケ撮影には、事前にサービスセンター（公園管理所）への占用許可申請が必要。\n\n写真：東京都公園協会 公式サイトより",
+    "contact": {
+      "person": "サービスセンター",
+      "phone": "03-3641-5892",
+      "company": "清澄庭園サービスセンター（東京都公園協会）",
+      "companyUrl": "https://www.tokyo-park.or.jp/park/kiyosumi/"
+    }
+  },
+  {
+    "id": 174,
+    "slug": "小石川後楽園-korakuen",
+    "no": "8012",
+    "title": "小石川後楽園 KORAKUEN",
+    "excerpt": "",
+    "date": "2026-11-27T16:52:00",
+    "modified": "2026-12-01T21:18:28",
+    "areas": [
+      "tokyo",
+      "bunkyo"
+    ],
+    "types": [
+      "japanese-garden"
+    ],
+    "conditions": [
+      "outdoor"
+    ],
+    "photos": [
+      "/uploads/2026/12/koishikawa-1.webp",
+      "/uploads/2026/12/koishikawa-2.webp",
+      "/uploads/2026/12/koishikawa-3.jpg"
+    ],
+    "businessHours": "9:00〜17:00（最終入園16:30）",
+    "parkingCount": 0,
+    "address": "東京都文京区後楽1-6-6",
+    "areaSize": 21431,
+    "closedDay": "12月29日〜1月1日",
+    "other": "国の特別史跡・特別名勝に重複指定された回遊式築山泉水庭園。寛永6年（1629年）に水戸徳川家初代藩主・頼房が築き、2代光圀が完成させた。現存する江戸の大名庭園では最古とされる。開園面積70,847.17㎡。\n\nロケ撮影には、事前にサービスセンター（公園管理所）への占用許可申請が必要。\n\n写真：東京都公園協会 公式サイトより",
+    "contact": {
+      "person": "サービスセンター",
+      "phone": "03-3811-3015",
+      "company": "小石川後楽園サービスセンター（東京都公園協会）",
+      "companyUrl": "https://www.tokyo-park.or.jp/park/koishikawakorakuen/"
+    }
+  }
+]

@@ -1,0 +1,100 @@
+---
+import { taxonomies, countBy } from '../lib/data';
+
+interface Props {
+  /** 検索結果ページ用：キーワード欄を表示し、フォームに js-search-form を付ける */
+  withKeyword?: boolean;
+}
+const { withKeyword = false } = Astro.props;
+const isTokyo = (slug: string) => slug === 'tokyo';
+---
+<form method="get" action="/location/" class:list={['c-search-form', { 'js-search-form': withKeyword }]}>
+  {withKeyword && (
+    <div class="c-search-keyword">
+      <label for="search-keyword" class="_label">キーワード</label>
+      <input id="search-keyword" type="search" name="s" placeholder="施設名・住所・管理会社など" class="_input">
+    </div>
+  )}
+  <div class="c-tab-category is-A js-tab-search">
+    <div class="_tab-menu js-tab-menu">
+      <div class="c-filter-tabs" role="tablist">
+        <button type="button" role="tab" class="c-filter-tabs-tab is-place js-item is-active">場所</button>
+        <button type="button" role="tab" class="c-filter-tabs-tab is-build js-item">施設</button>
+        <button type="button" role="tab" class="c-filter-tabs-tab is-cond js-item">条件</button>
+      </div>
+    </div>
+    <div class="_tab-body js-tab-body">
+      <div class="_tab-body-inner">
+        <div class="_tabs">
+
+          <div class="_tab js-item" role="tabpanel">
+            {taxonomies.area.map((group) => (
+              <div class="c-category-group" role="group" aria-labelledby={`area-${group.slug}`}>
+                <div class="c-category-h2">
+                  <h2 class="is-wide" id={`area-${group.slug}`}>{group.name}</h2>
+                  {isTokyo(group.slug) && <span>※複数選択可能です</span>}
+                </div>
+                <div class="c-category-check-items">
+                  {group.children.map((child) => {
+                    const n = countBy('areas', child.slug);
+                    return (
+                      <div class:list={['c-category-check-item', { 'is-wide': child.name.length > 4, 'is-empty': n === 0 }]}>
+                        <label>
+                          <input type="checkbox" name="area" value={child.slug} disabled={n === 0}>
+                          <span>{child.name}<span>（{n}件）</span></span>
+                        </label>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="_tab js-item" role="tabpanel">
+            <div class="c-category-h2">
+              <h2 class="is-wide">施設タイプ</h2>
+            </div>
+            <div class="c-category-check-items">
+              {taxonomies.type.map((t) => {
+                const n = countBy('types', t.slug);
+                return (
+                  <div class:list={['c-category-check-item', { 'is-empty': n === 0 }]}>
+                    <label>
+                      <input type="checkbox" name="type" value={t.slug} disabled={n === 0}>
+                      <span>{t.name}<span>（{n}件）</span></span>
+                    </label>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div class="_tab js-item" role="tabpanel">
+            <div class="c-category-h2">
+              <h2 class="is-wide">その他の条件</h2>
+            </div>
+            <div class="c-category-check-items">
+              {taxonomies.condition.map((t) => {
+                const n = countBy('conditions', t.slug);
+                return (
+                  <div class:list={['c-category-check-item', 'is-wide', { 'is-empty': n === 0 }]}>
+                    <label>
+                      <input type="checkbox" name="cond" value={t.slug} disabled={n === 0}>
+                      <span>{t.name}<span>（{n}件）</span></span>
+                    </label>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+        </div>
+        <div class="_btns u-mt40">
+          {withKeyword && <button type="reset" class="c-btn-reset js-search-reset">条件をクリア</button>}
+          <button type="submit" class="c-btn-search">検索</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,423 @@
+/* ==========================================================================
+   静的サイト版の追加スタイル（元の style.css には手を入れず、ここで上書き・追加）
+   ========================================================================== */
+
+/* --- 共通ユーティリティ --- */
+.u-visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+[hidden] { display: none !important; }
+
+/* div→button に変えた要素のブラウザ既定スタイルを打ち消す */
+button.c-modal-menu-btn,
+button.c-pagetop,
+button.c-filter-tabs-tab,
+button.p-detail-photos-item {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+}
+button.c-filter-tabs-tab { color: #fff; }
+button.c-modal-menu-btn,
+button.c-pagetop { background-color: transparent; padding: 0; }
+button.c-pagetop { background-image: url("../images/common/icon-pagetop.svg"); background-size: cover; background-repeat: no-repeat; }
+button.p-detail-photos-item { padding: 0; background: none; display: block; width: 100%; }
+button.c-filter-tabs-tab { font-family: inherit; }
+
+:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+
+.p-index-hero ._title h1 { margin: 0; }
+
+/* ページタイトル帯：英字は装飾なので h1 ではなく p に（h1 は各ページの見出しへ） */
+.c-page-title .c-page-title-text {
+  position: absolute;
+  right: min(50px, 50 / var(--w) * 100vw);
+  bottom: max(-10px, -10 / var(--w) * 100vw);
+  font-size: min(70px, 70 / var(--w) * 100vw);
+  line-height: 1;
+  font-weight: 400;
+  margin: 0;
+  padding: 0;
+}
+
+/* 各ページの見出し（h1）を元の c-section-heading h2 と同じ見た目に */
+.c-section-heading h1 {
+  font-size: min(20px, 20 / var(--w) * 100vw);
+  line-height: 1.3;
+  font-weight: bold;
+  margin: 0;
+  padding: 0 0 min(15px, 15 / var(--w) * 100vw) 0;
+  border-bottom: min(2px, 2 / var(--w) * 100vw) solid #999;
+}
+.c-detail-title ._no {
+  display: inline-block;
+  margin-right: 0.6em;
+  color: #888;
+  font-weight: 500;
+}
+
+/* --- パンくず --- */
+.c-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  font-size: min(12px, 12 / var(--w) * 100vw);
+  color: #888;
+}
+.c-breadcrumb a { color: #555; }
+
+/* --- タグ / チップ --- */
+.c-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c-tags:empty { display: none; }
+.c-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid #000;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #000;
+  background: #fff;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+a.c-tag:hover { background: #000; color: #fff; }
+button.c-tag { font: inherit; font-size: 13px; cursor: pointer; }
+.c-tag.is-removable::after { content: "×"; margin-left: 6px; }
+.c-tag.is-removable:hover { background: #000; color: #fff; }
+
+/* --- 施設詳細 --- */
+.c-map-link {
+  display: inline-block;
+  margin-left: 1em;
+  font-size: 0.85em;
+  font-weight: normal;
+  color: #000;
+  text-decoration: underline;
+}
+.p-detail-other {
+  background: #f3f3f3;
+  padding: min(20px, 20 / var(--w) * 100vw);
+}
+.p-detail-other ._label { margin: 0 0 0.5em; font-weight: bold; }
+.p-detail-other ._text { margin: 0; }
+
+/* --- 検索結果ページ --- */
+.c-search-panel { border: 2px solid #000; }
+.c-search-panel-summary {
+  cursor: pointer;
+  padding: 14px 20px;
+  font-weight: bold;
+  list-style: none;
+  position: relative;
+}
+.c-search-panel-summary::-webkit-details-marker { display: none; }
+.c-search-panel-summary::after {
+  content: "+";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+}
+.c-search-panel[open] .c-search-panel-summary::after { content: "−"; }
+.c-search-panel > div { padding: 0 20px 20px; }
+
+.c-search-keyword {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.c-search-keyword ._label { font-weight: bold; white-space: nowrap; }
+.c-search-keyword ._input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #999;
+  font-size: 16px;
+}
+
+.c-search-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.c-search-status ._count { margin: 0; }
+.c-search-status ._count strong { font-size: 1.6em; }
+.c-result-empty { padding: 40px 0; text-align: center; line-height: 2; }
+
+.c-btn-reset {
+  appearance: none;
+  border: 1px solid #000;
+  background: #fff;
+  padding: 0 24px;
+  min-height: 48px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 件数0の選択肢はグレーアウト */
+.c-category-check-item.is-empty { opacity: 0.35; }
+.c-category-check-item label { cursor: pointer; }
+.c-category-check-item.is-empty label { cursor: default; }
+
+/* --- お知らせ本文・固定ページ本文（WPブロックの代替スタイル） --- */
+.entry-date { color: #888; margin: 0; }
+.entry-content { line-height: 1.9; }
+.entry-content h2 {
+  font-size: min(18px, 18 / var(--w) * 100vw);
+  margin: 2em 0 0.8em;
+  padding-left: 12px;
+  border-left: 4px solid #000;
+}
+.entry-content h2:first-child { margin-top: 0; }
+.entry-content h3 { font-size: 16px; margin: 1.6em 0 0.6em; }
+.entry-content p { margin: 0 0 1em; }
+.entry-content ul, .entry-content ol { margin: 0 0 1em; padding-left: 1.5em; }
+.entry-content figure { margin: 1.5em 0; }
+.entry-content img { max-width: 100%; height: auto; }
+.entry-content a { color: #000; text-decoration: underline; }
+
+.c-post-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid #ccc;
+  padding-top: 20px;
+  font-size: 14px;
+}
+.c-post-nav a { color: #000; max-width: 48%; }
+.c-post-nav ._next { text-align: right; margin-left: auto; }
+
+/* --- お問い合わせ --- */
+.c-notice {
+  background: #fff6d6;
+  border: 1px solid #e6c34a;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+.c-form-result { text-align: center; font-weight: bold; }
+.p-contact-form ._submit:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* --- トップ：ボタン2つ並び --- */
+.p-index-new-arrival ._btns { display: flex; gap: min(70px, 70 / var(--w) * 100vw); justify-content: center; flex-wrap: wrap; padding-right: min(40px, 40 / var(--w) * 100vw); }
+
+@media screen and (max-width: 767px) {
+  .c-page-title .c-page-title-text {
+    right: calc(10 / var(--w) * 100vw);
+    bottom: calc(-7 / var(--w) * 100vw);
+    font-size: calc(36 / var(--w) * 100vw);
+  }
+  .c-section-heading h1 {
+    font-size: calc(16 / var(--w) * 100vw);
+    padding-bottom: calc(10 / var(--w) * 100vw);
+    border-bottom-width: calc(1 / var(--w) * 100vw);
+  }
+  .c-search-keyword { flex-direction: column; align-items: stretch; gap: 6px; }
+  .c-search-panel > div { padding: 0 10px 10px; }
+  .c-map-link { display: block; margin: 4px 0 0; }
+  .c-post-nav { flex-direction: column; }
+  .c-post-nav a { max-width: none; }
+}
+
+/* --- ニュース一覧の余白調整 --- */
+.c-news-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c-news-item {
+  align-items: center;
+  gap: min(24px, 24 / var(--w) * 100vw);
+  padding: min(18px, 18 / var(--w) * 100vw) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+.c-news-items > li:last-child .c-news-item { border-bottom: 0; padding-bottom: 0; }
+.c-news-items > li:first-child .c-news-item { padding-top: min(24px, 24 / var(--w) * 100vw); }
+.c-news-item ._date {
+  flex-shrink: 0;
+  width: auto;
+  padding: min(7px, 7 / var(--w) * 100vw) min(12px, 12 / var(--w) * 100vw);
+}
+.c-news-item ._date p {
+  margin: 0;
+  line-height: 1;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+.c-news-item ._doc {
+  flex: 1;
+  min-width: 0;   /* 長いタイトルを省略表示（…）させるため */
+  width: auto;
+  overflow: hidden;
+  padding-right: 8px; /* ホバーで右にずれても切れないように */
+}
+.c-news-item ._doc a { line-height: 1.5; vertical-align: middle; }
+
+@media screen and (max-width: 767px) {
+  .c-news-item {
+    align-items: flex-start;
+    gap: calc(12 / var(--w) * 100vw);
+    padding: calc(14 / var(--w) * 100vw) 0;
+  }
+  .c-news-items > li:first-child .c-news-item { padding-top: calc(18 / var(--w) * 100vw); }
+  .c-news-item ._date { padding: calc(5 / var(--w) * 100vw) calc(8 / var(--w) * 100vw); margin-top: calc(2 / var(--w) * 100vw); }
+  .c-news-item ._doc { overflow: visible; padding-right: 0; }
+  .c-news-item ._doc a { white-space: normal; }
+}
+
+/* 新着カード：画像の縦横比を3:2に揃える（元テーマ style.css 2026-12-01 追加分を移植） */
+.c-arrival-card ._image { aspect-ratio: 3 / 2; overflow: hidden; }
+.c-arrival-card ._image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* --- TOP PICK 見出しを大きく + 透かし文字 --- */
+.p-index-pick {
+  padding-top: min(140px, 140 / var(--w) * 100vw);
+  padding-bottom: min(90px, 90 / var(--w) * 100vw);
+}
+.p-index-pick ._title {
+  z-index: 1;
+  top: min(40px, 40 / var(--w) * 100vw);
+}
+.p-index-pick ._title h2 {
+  margin: 0;
+  font-size: min(72px, 72 / var(--w) * 100vw);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.p-index-pick ._photos { z-index: 1; }
+/* 透かし文字：輪郭だけの大きな英字を右上に敷き、写真の後ろへ潜らせる */
+.p-index-pick::after {
+  content: "TOP PICK";
+  position: absolute;
+  z-index: 0;
+  bottom: max(-14px, -14 / var(--w) * 100vw);
+  right: max(-6px, -6 / var(--w) * 100vw);
+  font-family: var(--font-en);
+  font-size: min(180px, 180 / var(--w) * 100vw);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+.js-motion .p-index-pick::after {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 1.4s ease 0.3s, transform 1.6s var(--ease-out, ease) 0.3s;
+}
+.js-motion .p-index-pick:has(._title.is-inview)::after { opacity: 1; transform: none; }
+
+@media screen and (max-width: 767px) {
+  .p-index-pick { padding-top: calc(80 / var(--w) * 100vw); padding-bottom: calc(50 / var(--w) * 100vw); }
+  .p-index-pick ._title { top: calc(18 / var(--w) * 100vw); right: 0; left: 0; }
+  .p-index-pick ._title h2 { font-size: calc(40 / var(--w) * 100vw); }
+  .p-index-pick::after {
+    bottom: calc(-8 / var(--w) * 100vw);
+    right: 0;
+    left: 0;
+    text-align: center;
+    font-size: calc(84 / var(--w) * 100vw);
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
+  }
+}
+
+/* --- 「施設」に専用の建物アイコン（元デザインでは場所と同じアイコンだった） --- */
+.c-filter-btn.is-build::before { background-image: url("../images/common/icon-build.svg"); }
+.c-filter-tabs-tab.is-build::before { background-image: url("../images/common/icon-build-wh.svg"); }
+
+/* --- TOP PICK：他の見出し（JAPAN LOCATION GUIDE など）と同じく下線を引く --- */
+.p-index-pick ._title { right: min(30px, 30 / var(--w) * 100vw); }
+.p-index-pick ._title::after {
+  content: "";
+  position: absolute;
+  bottom: min(5px, 5 / var(--w) * 100vw);
+  left: 0;
+  width: 100%;
+  height: min(2px, 2 / var(--w) * 100vw);
+  background: #fff;
+}
+.p-index-pick ._title h2 { position: relative; z-index: 1; }
+/* 出現時に線が左から伸びる */
+.js-motion .p-index-pick ._title::after {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
+}
+.js-motion .p-index-pick ._title.is-inview::after { transform: none; }
+
+@media screen and (max-width: 767px) {
+  .p-index-pick ._title { right: calc(15 / var(--w) * 100vw); left: calc(15 / var(--w) * 100vw); }
+  .p-index-pick ._title::after { bottom: calc(4 / var(--w) * 100vw); height: calc(2 / var(--w) * 100vw); }
+}
+
+/* --- TOP PICK：見出しを写真のすぐ上にくっつける（写真同士の隙間と同じ間隔） --- */
+.p-index-pick { padding-top: min(40px, 40 / var(--w) * 100vw); }
+.p-index-pick ._title {
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
+  margin-bottom: min(12px, 12 / var(--w) * 100vw);
+}
+@media screen and (max-width: 767px) {
+  .p-index-pick { padding-top: calc(20 / var(--w) * 100vw); }
+  .p-index-pick ._title { right: auto; left: auto; margin-bottom: calc(5 / var(--w) * 100vw); }
+}
+
+/* --- 施設詳細：見出しまわりの余白をそろえる
+   パンくず →16→ 見出し（下線まで16）→16→ タグ →32→ 写真 --- */
+.p-detail-head { margin-top: min(16px, 16 / var(--w) * 100vw); }
+.p-detail-head h1 { padding-bottom: min(16px, 16 / var(--w) * 100vw); }
+.c-tags.p-detail-tags { margin-top: min(16px, 16 / var(--w) * 100vw); }
+.p-detail-gallery { margin-top: min(32px, 32 / var(--w) * 100vw); }
+.c-detail-title ._no { margin-right: 0.5em; }
+
+@media screen and (max-width: 767px) {
+  .p-detail-head { margin-top: calc(12 / var(--w) * 100vw); }
+  .p-detail-head h1 { padding-bottom: calc(12 / var(--w) * 100vw); }
+  .c-tags.p-detail-tags { margin-top: calc(12 / var(--w) * 100vw); gap: 6px; }
+  .p-detail-gallery { margin-top: calc(20 / var(--w) * 100vw); }
+}
+
+/* ==========================================================================
+   スマホ表示の修正
+   ========================================================================== */
+@media screen and (max-width: 767px) {
+  /* ヒーロー：スライド番号がタイトルの箱に重なっていたので、写真の下・箱の右側の余白へ */
+  .p-index-hero .c-slider-btns {
+    top: calc(80vw + 7vw);
+    bottom: auto;
+    left: calc(50vw + 14px);
+    right: 56px;
+  }
+  .p-index-hero .c-slider-btns ._state { top: -6px; right: -44px; font-size: 15px; }
+
+  /* 紹介欄：横並びだと窮屈なので縦積みに */
+  .p-index-guide ._cols { flex-direction: column; gap: calc(16 / var(--w) * 100vw); }
+  .p-index-guide ._cols ._col-image img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+  /* ニュース：日付の箱が横幅いっぱいに伸びていたので元の幅に */
+  .c-news-item ._date { width: calc(100 / var(--w) * 100vw); }
+}

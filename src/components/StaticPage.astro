@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { pages, stripHtml, truncate } from '../lib/data';
+
+interface Props {
+  pageKey: string;
+  heading: string;
+}
+const { pageKey, heading } = Astro.props;
+const page = pages[pageKey];
+---
+<Base title={heading} description={truncate(stripHtml(page.content))} pageTitle={page.title}>
+  <div class="c-section-heading">
+    <h1 class="c-detail-title">{heading}</h1>
+  </div>
+  <div class="entry-content u-mt30" set:html={page.content} />
+</Base>
